@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,7 +36,7 @@
 *::-webkit-scrollbar{display:none;width:0;height:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.7}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block;image-rendering:auto}
 a{color:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
 
@@ -88,20 +87,20 @@ h1 mark{background:#0a0a0a;color:#fff;padding:0 .14em}
 .duo.flip{grid-template-columns:minmax(0,1fr) minmax(0,290px)}
 .duo .pol{margin:0}
 .duo blockquote{margin:0 0 20px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:44px 0 34px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:start;margin:44px 0 34px}
 .pair .pol{margin:0}
 @media (max-width:640px){.duo,.duo.flip,.pair{grid-template-columns:1fr;gap:26px}.duo .pol,.pair .pol{max-width:340px;width:100%;margin:0 auto}}
 
-/* polaroid photos */
-.pol{position:relative;background:#fff;border:3px solid #0a0a0a;padding:10px 10px 0;box-shadow:7px 7px 0 #0a0a0a;transform:rotate(var(--r,-2deg));transition:transform .2s}
+/* polaroid photos: full photo always shows, never cropped */
+.pol{position:relative;background:#fff;border:3px solid #0a0a0a;padding:10px 10px 0;box-shadow:7px 7px 0 #0a0a0a;transform:rotate(var(--r,-2deg));transition:transform .2s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pol:hover{transform:rotate(0) scale(1.02)}
 .pol::before{content:"";position:absolute;top:-15px;left:50%;width:84px;height:26px;margin-left:-42px;background:#dadad9;border:2px solid #0a0a0a;transform:rotate(-4deg)}
-.pol img{width:100%;aspect-ratio:var(--ar,4/5);object-fit:cover;object-position:var(--pos,center);background:#e4e4e4}
+.pol img{width:100%;height:auto;object-fit:contain;background:#e4e4e4;image-rendering:auto}
 .pol figcaption{padding:10px 4px 12px;font:700 12px/1.3 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .pol figcaption .cr,.cr{display:block;margin-top:4px;font:500 10px/1.35 'Space Grotesk',sans-serif;letter-spacing:.04em;text-transform:none;color:#8a8a8a}
 .pol.fail{min-height:200px}
 .pol.fail::after{content:attr(data-alt);display:block;padding:70px 14px;text-align:center;font:400 18px 'Archivo Black',sans-serif;text-transform:uppercase}
-.pol.wide{margin:40px auto 34px;--ar:16/9}
+.pol.wide{margin:40px auto 34px;max-width:740px}
 
 /* embeds */
 .ig{max-width:480px}
@@ -278,7 +277,7 @@ blockquote cite a::after{font-size:1em}
   <div class="by"><span>December 08, 2026</span><span class="dot"></span><span>By <b>Fatin Ain</b></span></div>
 
   <figure class="ph big" data-alt="Becky Bonner and the Indiana Fever">
-    <img src="https://i.postimg.cc/XYRpNmZ3/1796779578362.png" referrerpolicy="no-referrer" alt="Becky Bonner and the Indiana Fever roster featuring Caitlin Clark and Aliyah Boston">
+    <img src="https://i.postimg.cc/XYRpNmZ3/1796779578362.png" referrerpolicy="no-referrer" decoding="async" alt="Becky Bonner and the Indiana Fever roster featuring Caitlin Clark and Aliyah Boston">
     <figcaption>The Indiana Fever's new general manager, Becky Bonner<span class="cr">Photo: Indiana Fever</span></figcaption>
   </figure>
 
@@ -302,12 +301,12 @@ blockquote cite a::after{font-size:1em}
     <p>Pacers Sports &amp; Entertainment announced the multiyear deal on Tuesday, Dec. 8, putting Bonner in charge of Indiana Fever basketball operations. Her appointment comes at a pivotal moment: the franchise has the talent, the fanbase and the expectations. Now comes the work of building a team capable of competing for a championship.</p>
 
     <div class="pair">
-      <figure class="pol" data-alt="Caitlin Clark" style="--r:-3deg;--pos:52% center">
-        <img src="https://i.postimg.cc/Dw98fHWv/images-(1).jpg" referrerpolicy="no-referrer" alt="Caitlin Clark of the Indiana Fever">
+      <figure class="pol" data-alt="Caitlin Clark" style="--r:-3deg">
+        <img src="https://i.postimg.cc/Dw98fHWv/images-(1).jpg" referrerpolicy="no-referrer" decoding="async" alt="Caitlin Clark of the Indiana Fever">
         <figcaption>Caitlin Clark<span class="cr">Photo: Emilee Chinn / Getty Images</span></figcaption>
       </figure>
-      <figure class="pol" data-alt="Aliyah Boston" style="--r:3deg;--pos:42% center">
-        <img src="https://i.postimg.cc/SxBJQ3Xs/Getty-Images-1657439885-copy.jpg" referrerpolicy="no-referrer" alt="Aliyah Boston of the Indiana Fever">
+      <figure class="pol" data-alt="Aliyah Boston" style="--r:3deg">
+        <img src="https://i.postimg.cc/SxBJQ3Xs/Getty-Images-1657439885-copy.jpg" referrerpolicy="no-referrer" decoding="async" alt="Aliyah Boston of the Indiana Fever">
         <figcaption>Aliyah Boston<span class="cr">Photo: Getty Images</span></figcaption>
       </figure>
     </div>
@@ -369,8 +368,8 @@ blockquote cite a::after{font-size:1em}
         <p>On Dec. 1, head coach Stephanie White received permission from Indiana to interview for the New York Liberty's open coaching job. That leaves Bonner with an early decision to make as she begins her tenure as the Fever's new general manager.</p>
         <p>Will White head to New York, or stay in Indiana?</p>
       </div>
-      <figure class="pol" data-alt="Stephanie White and Caitlin Clark" style="--r:3deg;--ar:1/1;--pos:30% center">
-        <img src="https://i.postimg.cc/fRGJWp3W/01ksfzz1xwtqkb8cebsd.jpg" referrerpolicy="no-referrer" alt="Stephanie White coaching Caitlin Clark for the Indiana Fever">
+      <figure class="pol" data-alt="Stephanie White and Caitlin Clark" style="--r:3deg">
+        <img src="https://i.postimg.cc/fRGJWp3W/01ksfzz1xwtqkb8cebsd.jpg" referrerpolicy="no-referrer" decoding="async" alt="Stephanie White coaching Caitlin Clark for the Indiana Fever">
         <figcaption>Stephanie White<span class="cr">Photo: Indiana Fever</span></figcaption>
       </figure>
     </div>
@@ -380,7 +379,7 @@ blockquote cite a::after{font-size:1em}
     <p>Will Mitchell and Cunningham stay in Indiana, or will another team make a move?</p>
 
     <figure class="pol wide" data-alt="Sophie Cunningham and Kelsey Mitchell" style="--r:-1.5deg">
-      <img src="https://i.postimg.cc/K86RcwKY/01k6jw5bpz6xqyzkf1xh.jpg" referrerpolicy="no-referrer" alt="Sophie Cunningham and Kelsey Mitchell of the Indiana Fever high-five">
+      <img src="https://i.postimg.cc/K86RcwKY/01k6jw5bpz6xqyzkf1xh.jpg" referrerpolicy="no-referrer" decoding="async" alt="Sophie Cunningham and Kelsey Mitchell of the Indiana Fever high-five">
       <figcaption>Sophie Cunningham and Kelsey Mitchell<span class="cr">Photo: Grace Smith / IndyStar / USA TODAY NETWORK via Imagn Images</span></figcaption>
     </figure>
 

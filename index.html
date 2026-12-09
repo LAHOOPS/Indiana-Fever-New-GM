@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -168,10 +167,10 @@ blockquote cite a::after{font-size:1em}
 /* more from LA NEWS */
 .more{background:#0a0a0a;color:#fff;margin-top:70px;padding:44px 0 60px}
 .more .wrap{max-width:1100px}
-.more h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(28px,6vw,52px);line-height:1;text-transform:uppercase;margin:0 0 12px}
+.more h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(28px,6vw,52px);line-height:1;text-transform:uppercase;margin:0 0 26px}
 .more h2 span{color:#9b9b97;font-style:italic}
 .more .more-sub{margin:0 0 26px;color:#c4c4c4;font:500 15px/1.5 'Space Grotesk',sans-serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .card{display:flex;flex-direction:column;color:#fff;text-decoration:none;border:2px solid #fff;background:#0a0a0a;transition:transform .15s,box-shadow .15s}
 .card:hover,.card:focus-visible{transform:translate(-5px,-5px);box-shadow:8px 8px 0 #fff;outline:none}
 .card .im{aspect-ratio:4/3;background:#2a2a2a;overflow:hidden;border-bottom:2px solid #fff;display:grid;place-items:center}
@@ -181,6 +180,8 @@ blockquote cite a::after{font-size:1em}
 .card h3{margin:0;font:400 19px/1.15 'Archivo Black',sans-serif;text-transform:uppercase;text-wrap:balance}
 .card time{margin-top:auto;font:500 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8b8b8;display:flex;justify-content:space-between;align-items:center}
 .card time::after{content:"↗";font-size:16px;color:#fff}
+.card.off{opacity:.55;pointer-events:none}
+.card.off time::after{content:""}
 
 /* footer */
 .ft{background:#1d1d1f;color:#fff;border-top:4px solid #fff;padding:0 0 26px;overflow:hidden}
@@ -272,7 +273,7 @@ blockquote cite a::after{font-size:1em}
   <span class="tag">Indiana Fever · Front Office</span>
   <h1>Indiana Fever name their <mark>new GM</mark></h1>
   <p class="dek">Becky Bonner takes charge in Indiana. But can she turn Caitlin Clark's Fever into championship contenders?</p>
-  <div class="by"><span>December 08, 2026</span><span class="dot"></span><span>By <b>Fatin Ain</b></span></div>
+  <div class="by"><span>December 08, 2026</span><span class="dot"></span><span>By <b>Hirai</b></span></div>
 
   <figure class="ph big" data-alt="Becky Bonner and the Indiana Fever">
     <img src="https://i.postimg.cc/XYRpNmZ3/1796779578362.png" referrerpolicy="no-referrer" decoding="async" alt="Becky Bonner and the Indiana Fever roster featuring Caitlin Clark and Aliyah Boston">
@@ -287,7 +288,7 @@ blockquote cite a::after{font-size:1em}
   </div>
 
   <article>
-    <p>INDIANAPOLIS — Dec. 8, 2026 — The Indiana Fever have a new general manager, and she is walking into an offseason that could shape the franchise's future. After parting ways with former GM Amber Cox in October following a frustrating playoff exit against the Las Vegas Aces, and seeing former president Kelly Krauskopf step down, Indiana has turned to the NBA front office for its next leader: longtime Orlando Magic executive Becky Bonner.</p>
+    <p>INDIANAPOLIS, On Dec. 8, 2026, The Indiana Fever have a new general manager, and she is walking into an offseason that could shape the franchise's future. After parting ways with former GM Amber Cox in October following a frustrating playoff exit against the Las Vegas Aces, and seeing former president Kelly Krauskopf step down, Indiana has turned to the NBA front office for its next leader: longtime Orlando Magic executive Becky Bonner.</p>
 
     <p>For a team built around back-to-back No. 1 picks Caitlin Clark and Aliyah Boston, this is more than a front-office appointment. The Fever want to become a genuine WNBA title contender. Bonner now has to help make that happen, with coaching questions, key free agents and the future of the franchise's young core all demanding attention.</p>
 
@@ -430,7 +431,8 @@ blockquote cite a::after{font-size:1em}
 
 <section class="more" aria-labelledby="mh">
   <div class="wrap">
-    <h2 id="mh">More from LA HOOPS</h2>
+    <h2 id="mh">More from <span>LA</span> NEWS</h2>
+    <div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -504,50 +506,88 @@ blockquote cite a::after{font-size:1em}
 
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 <script>
-/* ===== EDIT: the "More from LA NEWS" cards ===== */
+/* ===== EDIT: the "More from LA NEWS" cards =====
+   img: picture address · title: short title · date: small text · url: link (leave '' for a coming-soon card) */
+
 var MORE=[
-  {img:'https://i.postimg.cc/mgKcFPpL/images-(6).jpg',
-   title:'Built for the Dream: Angel Reese can’t wait to get back',date:'December 05, 2026',
-   url:'https://lahoops.github.io/built-for-the-dream/'},
-  {img:'https://a4.espncdn.com/combiner/i?img=%2Fphoto%2F2021%2F0615%2Fr867612_1296x729_16%2D9.jpg',
-   title:'Mark your calendar: 2027 WNBA offseason',date:'December 03, 2026',
-   url:'https://lahoops.github.io/wnba-calendar-2027/'},
-  {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDaQadhK0lD3bzGzlR38Fr0f6y3vDEosQNw6QlE0s8BFEmANUWJkD--Ppg&s=10',
-   title:'Unrivaled Said “Surprise” — Club Nights Are Back',date:'November 25, 2026',
-   url:'https://lahoops.github.io/unrivaled-city-night/'},
-  {img:'https://www.aljazeera.com/wp-content/uploads/2026/10/AFP__20261017__2300712802__v1__HighRes__2026WnbaFinalsGameOne-1792304686.jpg?resize=770%2C513&quality=80',
-   title:'The Valkyries’ teamwork to chase the dream',date:'November 19, 2026',
-   url:'https://lahoops.github.io/valkr-weapon/'}
+  {
+    img:'https://i.postimg.cc/mgKcFPpL/images-(6).jpg',
+    title:'Built for the Dream: Angel Reese can’t wait to get back',
+    date:'December 05, 2026',
+    url:'https://lahoops.github.io/built-for-the-dream/'
+  },
+  {
+    img:'https://a4.espncdn.com/combiner/i?img=%2Fphoto%2F2021%2F0615%2Fr867612_1296x729_16%2D9.jpg',
+    title:'Mark your calendar: 2027 WNBA offseason',
+    date:'December 03, 2026',
+    url:'https://lahoops.github.io/wnba-calendar-2027/'
+  },
+  {
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDaQadhK0lD3bzGzlR38Fr0f6y3vDEosQNw6QlE0s8BFEmANUWJkD--Ppg&s=10',
+    title:'Unrivaled Said “Surprise” — Club Nights Are Back',
+    date:'November 25, 2026',
+    url:'https://lahoops.github.io/unrivaled-city-night/'
+  },
+  {
+    img:'https://www.aljazeera.com/wp-content/uploads/2026/10/AFP__20261017__2300712802__v1__HighRes__2026WnbaFinalsGameOne-1792304686.jpg?resize=770%2C513&quality=80',
+    title:'The Valkyries’ teamwork to chase the dream',
+    date:'November 19, 2026',
+    url:'https://lahoops.github.io/valkr-weapon/'
+  },
+  {
+    img:'https://justwomenssports.com/wp-content/uploads/2026/05/GettyImages-2275527189-1024x855.jpg',
+    title:'Toronto shocks the league, claims the No.1 pick',
+    date:'November 18, 2026',
+    url:'https://lahoops.github.io/toronto-draft-no1/'
+  }
 ];
 
-var grid=document.getElementById('grid');
+var g=document.getElementById('grid');
 
 MORE.forEach(function(m){
-  var a=document.createElement('a');
-  a.className='card';
-  a.href=m.url;
+  var a=document.createElement(m.url?'a':'div');
+  a.className='card'+(m.url?'':' off');
+
+  if(m.url){
+    a.href=m.url;
+    a.target='_self'
+  }
 
   var im=document.createElement('div');
   im.className='im';
-  var i=new Image();
-  i.alt='';
-  i.referrerPolicy='no-referrer';
-  i.onerror=function(){i.remove();im.classList.add('fail')};
-  i.src=m.img;
-  im.appendChild(i);
+
+  if(m.img){
+    var i=new Image();
+
+    i.alt='';
+    i.referrerPolicy='no-referrer';
+
+    i.onerror=function(){
+      i.remove();
+      im.classList.add('fail')
+    };
+
+    i.src=m.img;
+    im.appendChild(i)
+  }else{
+    im.classList.add('fail')
+  }
 
   var tx=document.createElement('div');
   tx.className='tx';
+
   var h=document.createElement('h3');
   h.textContent=m.title;
+
   var t=document.createElement('time');
   t.textContent=m.date;
 
   tx.appendChild(h);
   tx.appendChild(t);
+
   a.appendChild(im);
   a.appendChild(tx);
-  grid.appendChild(a);
+  g.appendChild(a);
 });
 
 /* if a picture does not load, show a black-and-white block */
